@@ -14,27 +14,54 @@ jobs:
     permissions:
       contents: read
     steps:
-       - name: clone-Code
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #V7
-         with:
-            persist-credentials: false
+      - name: clone-Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #V7
+        with:
+          persist-credentials: false
 
-       - name: no secret in repo.
-         run: |
+      - name: no secret in repo.
+        run: |
           if git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$|\.crt$'; then
             echo "secrets trouver"
             exit 1
           fi
             
-       - name: un .env de test
-         run: |
-            cp .env.exemple .env
-            chmod 600 .env
-            sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -base64 16)|" .env
-            sed -i "s|^REDIS_PASSWORD=.*|REDIS_PASSWORD=$(openssl rand -base64 16)|" .env
-            sed -i "s|^MBOA_JETON=.*|MBOA_JETON=$(openssl rand -base64 16)|" .env
-            sed -i "s|^DOMAINE=.*|DOMAINE=localhost|" .env
-            sed -i "s|^DOSSIER_SAUVEGARDE=.*|DOSSIER_SAUVEGARDE=$RUNNER_TEMP/sauvegarde|" .env
+      - name: un .env de test
+        run: |
+          cp .env.exemple .env
+          chmod 600 .env
+          sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -base64 16)|" .env
+          sed -i "s|^REDIS_PASSWORD=.*|REDIS_PASSWORD=$(openssl rand -base64 16)|" .env
+          sed -i "s|^MBOA_JETON=.*|MBOA_JETON=$(openssl rand -base64 16)|" .env
+          sed -i "s|^DOMAINE=.*|DOMAINE=localhost|" .env
+          sed -i "s|^DOSSIER_SAUVEGARDE=.*|DOSSIER_SAUVEGARDE=$RUNNER_TEMP/sauvegarde|" .env
 
-       - name: verifier compose.yaml valide
-         run: docker compose config --quiet
+      - name: verifier compose.yaml valide
+        run: docker compose config --quiet
+
+      - name: lancer les 6 services
+        run: docker compose up -d --build --wait --wait-timeout  240
+    
+      - name: Attender que les services repondes
+        uses: ./.github/actions/attendre-reponse
+        with:
+          addresse: "http://localhost:api/sante"
+          contient: '"etat":"OK"'
+          certificat: "ignorer"
+
+      - name: Attendre reponse du cite
+        uses: ./.github/actions/attendre-reponse
+        with:
+          addresse: "http://localhost/"
+          contient: "Mboa Market"
+          certificat: "ignorer"
+
+      - name: Les Journaux
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --tail=50
+
+      - name: Arrêter tous les services
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -1,0 +1,55 @@
+# Notre Action permet d'attendre qu'une adresse reponde.
+# elle sert à deux endroits: CI et dans Livraison
+
+
+name: attendre-reponse
+description: "Interroger une adresse jusqu'à ce qu'elle reponde"
+
+
+inputs:
+  addresse:
+    description: "l'adresse à Interroger"
+    required: true
+  
+  contient:
+    description: "le contenue attendu dans la reponse"
+    required: true
+
+  certificat:
+    description: "verifier par defaut ou ignorer"
+    default: "verifier"
+
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        ADDRESSE: ${{ inputs.addresse }}
+        CONTIENT: ${{ inputs.contient }}
+        CERTIFICAT: ${{ inputs.certificat }}
+
+      run: |
+        options=(
+          --max-time 5
+          --silent
+          --show-error
+        )
+        if ["$inputs.certificat" = "ignorer" ]; then
+          options+=(--insecure)"
+        fi
+
+        for i in (seq 1 30); do
+          echo "Interroger $ADDRESSE (Tentative $i/30)"
+          response=$(curl "${option[@]}" "$ADDRESSE" 2>&1 | tr '\n' ' ') || true 
+
+          if grep -qF -- "$CONTIENT" <<< "$reponse"; then
+            echo "reponse recue: $reponse"
+            exit 0
+          fi
+
+          sleep 2
+        done
+
+        echo "aucune reponse recue après 30 Tentatives"
+        exit 1
