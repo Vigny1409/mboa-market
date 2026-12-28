@@ -30,11 +30,11 @@ jobs:
          run: |
             cp .env.exemple .env
             chmod 600 .env
-            sed -i "s|^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -base64 16)|" .env
-            sed -i "s|^REDIS_PASSWORD=.*/REDIS_PASSWORD=$(openssl rand -base64 16)|" .env
-            sed -i "s|^MBOA_JETON=.*/MBOA_JETON=$(openssl rand -base64 16)|" .env
-            sed -i "s|^DOMAINE=.*/DOMAINE=localhost|" .env
-            sed -i "s|^DOSSIER_SAUVEGARDE=.*/DOSSIER_SAUVEGARDE=$RUNNER_TEMP/sauvegarde|" .env
+            sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -base64 16)|" .env
+            sed -i "s|^REDIS_PASSWORD=.*|REDIS_PASSWORD=$(openssl rand -base64 16)|" .env
+            sed -i "s|^MBOA_JETON=.*|MBOA_JETON=$(openssl rand -base64 16)|" .env
+            sed -i "s|^DOMAINE=.*|DOMAINE=localhost|" .env
+            sed -i "s|^DOSSIER_SAUVEGARDE=.*|DOSSIER_SAUVEGARDE=$RUNNER_TEMP/sauvegarde|" .env
 
        - name: verifier compose.yaml valide
          run: docker compose config --quiet
