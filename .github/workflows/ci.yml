@@ -27,7 +27,7 @@ jobs:
           fi
             
        - name: un .env de test
-         run:
+         run: |
             cp .env.exemple .env
             chmod 600 .env
             sed -i "s|^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -base64 16)|" .env
