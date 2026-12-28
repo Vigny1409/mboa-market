@@ -35,16 +35,16 @@ runs:
           --silent
           --show-error
         )
-        if ["$inputs.certificat" = "ignorer" ]; then
-          options+=(--insecure)"
+        if [ "$CERTIFICAT" = "ignorer" ]; then
+          options+=(--insecure)
         fi
 
-        for i in (seq 1 30); do
+        for i in $(seq 1 30); do
           echo "Interroger $ADDRESSE (Tentative $i/30)"
-          response=$(curl "${option[@]}" "$ADDRESSE" 2>&1 | tr '\n' ' ') || true 
+          response=$(curl "${options[@]}" "$ADDRESSE" 2>&1 | tr '\n' ' ') || true 
 
           if grep -qF -- "$CONTIENT" <<< "$reponse"; then
-            echo "reponse recue: $reponse"
+            echo "reponse recue: $response"
             exit 0
           fi
 
