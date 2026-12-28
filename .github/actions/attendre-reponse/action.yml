@@ -43,7 +43,7 @@ runs:
           echo "Interroger $ADDRESSE (Tentative $i/30)"
           response=$(curl "${options[@]}" "$ADDRESSE" 2>&1 | tr '\n' ' ') || true 
 
-          if grep -qF -- "$CONTIENT" <<< "$reponse"; then
+          if grep -qF -- "$CONTIENT" <<< "$response"; then
             echo "reponse recue: $response"
             exit 0
           fi
