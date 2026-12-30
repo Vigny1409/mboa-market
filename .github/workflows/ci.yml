@@ -45,11 +45,11 @@ jobs:
       - name: Attender que les services repondes
         uses: ./.github/actions/attendre-reponse
         with:
-          addresse: "http://localhost/"
+          addresse: "http://localhost/api/sante"
           contient: '"etat":"OK"'
           certificat: "ignorer"
 
-      - name: Attendre reponse du cite
+      - name: Attendre reponse du site
         uses: ./.github/actions/attendre-reponse
         with:
           addresse: "http://localhost/"
