@@ -48,6 +48,20 @@ jobs:
           addresse: "http://localhost/api/sante"
           contient: '"etat":"OK"'
           certificat: "ignorer"
+      
+      - name: Diagnostic Traefik
+        run: |
+          echo "=== TEST API DIRECT ==="
+          curl -v http://localhost:8000/sante || true
+
+          echo "=== TEST VIA TRAEFIK ==="
+          curl -v -H "Host: localhost" http://localhost/api/sante || true
+
+          echo "=== TEST FRONTEND VIA TRAEFIK ==="
+          curl -v -H "Host: localhost" http://localhost/ || true
+
+          echo "=== LOGS TRAEFIK ==="
+          docker compose logs --tail=100 traefik
 
       - name: Attendre reponse du site
         uses: ./.github/actions/attendre-reponse
