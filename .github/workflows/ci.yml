@@ -41,14 +41,7 @@ jobs:
 
       - name: lancer les 6 services
         run: docker compose up -d --build --wait --wait-timeout  240
-    
-      - name: Attender que les services repondes
-        uses: ./.github/actions/attendre-reponse
-        with:
-          addresse: "http://localhost/api/sante"
-          contient: '"etat":"OK"'
-          certificat: "ignorer"
-      
+
       - name: Diagnostic Traefik
         run: |
           echo "=== TEST API DIRECT ==="
@@ -62,6 +55,13 @@ jobs:
 
           echo "=== LOGS TRAEFIK ==="
           docker compose logs --tail=100 traefik
+      
+      - name: Attender que les services repondes
+        uses: ./.github/actions/attendre-reponse
+        with:
+          addresse: "http://localhost/api/sante"
+          contient: '"etat":"OK"'
+          certificat: "ignorer"
 
       - name: Attendre reponse du site
         uses: ./.github/actions/attendre-reponse
