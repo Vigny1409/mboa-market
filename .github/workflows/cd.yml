@@ -15,7 +15,7 @@ concurrency:
 jobs:
   tests: 
     name: run tests
-    uses: $/.github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
     
@@ -27,7 +27,9 @@ jobs:
       contents: read
       packages: write
     env: 
-        MBOA_VERSION: ${{ github.ref_name}}
+      MBOA_VERSION: ${{ github.ref_name}}
+      IMAGE_OWNER: ${{ github.repository_owner }}
+      IMAGE_TAG: ${{ github.ref_name }}
     steps: 
         - name: clone-code
           uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  #V7

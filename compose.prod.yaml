@@ -59,7 +59,7 @@ services:
 # À faire (étape 3) Backend.
   backend:
     build: ./backend
-    image: "ghcr.io/${{ github.repository_owner }}/mboa-api:${{ github.ref_name }}"
+    image: ghcr.io/${IMAGE_OWNER}/mboa-api:${IMAGE_TAG}
     environment:
       MBOA_DB_HOST: db
       POSTGRES_DB: ${POSTGRES_DB}
@@ -88,7 +88,7 @@ services:
   # À FAIRE (étape 4) : frontend.
   frontend:
     build: ./frontend
-    image: "ghcr.io/${{ github.repository_owner }}/mboa-frontend:${{ github.ref_name }}"
+    image: ghcr.io/${IMAGE_OWNER}/mboa-frontend:${IMAGE_TAG}
     networks: [front]
     labels:
       - traefik.enable=true
@@ -135,7 +135,7 @@ services:
   # À FAIRE (étape 6) : sauvegarde.
   sauvegarde:
     build: ./sauvegarde
-    image: "ghcr.io/${{ github.repository_owner }}/mboa-sauvegarde:${{ github.ref_name }}"
+    image: ghcr.io/${IMAGE_OWNER}/mboa-sauvegarde:${IMAGE_TAG}
     environment:
       PGHOST: db
       PGDATABASE: ${POSTGRES_DB}
