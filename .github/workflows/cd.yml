@@ -42,8 +42,8 @@ jobs:
         - name: construire et pousser les 3 images
           run: |
             cp .env.exemple .env
-            docker compose -f compose.prod.yaml build backend frontend sauvegade
-            docker compose -f compose.prod.yaml push backend frontend sauvegade
+            docker compose -f compose.prod.yaml build backend frontend sauvegarde
+            docker compose -f compose.prod.yaml push backend frontend sauvegarde
     
   release:
     name: create release
