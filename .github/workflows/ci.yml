@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 
 permissions: {}
 
@@ -69,7 +70,6 @@ jobs:
           addresse: "http://localhost/"
           contient: "Mboa Market"
           certificat: "ignorer"
-
       - name: Les Journaux
         if: failure()
         run: |
