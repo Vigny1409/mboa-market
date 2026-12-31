@@ -105,8 +105,8 @@ services:
         - --entrypoints.web.address=:80
         #- --entrypoints.web.http.redirections.entrypoint.to=websecure
         #- --entrypoints.web.http.redirections.entrypoint.scheme=https
-        - --entrypoints.websecure.address=:443
-        - --entrypoints.websecure.http.tls.certresolver=letsencrypt
+        #- --entrypoints.websecure.address=:443
+        #- --entrypoints.websecure.http.tls.certresolver=letsencrypt
         - --global.aliasheadersstrategy=delete
         - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
         - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
@@ -119,7 +119,7 @@ services:
         - --accesslog=true
       ports:
         - "0.0.0.0:80:80"
-        - "0.0.0.0:443:443"
+        #- "0.0.0.0:443:443"
         - "127.0.0.1:8084:8080"
       volumes:
         - /var/run/docker.sock:/var/run/docker.sock:ro
