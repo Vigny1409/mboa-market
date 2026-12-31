@@ -58,10 +58,12 @@ jobs:
       contents: write
       
     steps:
+      - name: Définir le propriétaire en minuscules
+        run: echo "GH_REPO=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+
       - name: creer la release avec ses notes
         env: 
           GH_TOKEN: ${{ github.token}}
-          GH_REPO: ${{ github.repository }}
           VERSION: ${{ github.ref_name }}
     
         run: | 
