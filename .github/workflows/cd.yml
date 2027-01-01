@@ -59,7 +59,7 @@ jobs:
       
     steps:
       - name: Définir le propriétaire en minuscules
-        run: echo "GH_REPO=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+        run: echo "GH_REPO=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
       - name: creer la release avec ses notes
         env: 
@@ -71,6 +71,6 @@ jobs:
             echo "la realese $VERSION existe déjà"
           else
             echo "creer la relaese $VERSION"
-            gh release create $VERSION --repo $GH_REPO --title "Release $VERSION"
+            gh release create $VERSION --repo $GH_REPO --title "Release $VERSION" --notes-file ./RELEASE-NOTES.md
           fi
 
